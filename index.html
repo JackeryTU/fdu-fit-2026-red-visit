@@ -85,6 +85,111 @@
     border-top: 1px dashed #E2E8F0;
     padding-top: 6px;
   }
+  .insight-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+    gap: 12px;
+    margin-bottom: 18px;
+  }
+  .insight-card {
+    background: #FFFFFF;
+    border: 1px solid #E2E8F0;
+    border-top: 4px solid var(--crimson);
+    border-radius: 10px;
+    padding: 14px 16px;
+    box-shadow: 0 3px 12px rgba(15,23,42,0.04);
+  }
+  .insight-card.c-blue { border-top-color: var(--blue); }
+  .insight-card.c-teal { border-top-color: var(--teal); }
+  .insight-card.c-amber { border-top-color: var(--amber); }
+  .insight-tag {
+    display: inline-block;
+    font-size: 11.5px;
+    font-weight: 700;
+    padding: 2px 8px;
+    border-radius: 999px;
+    margin-bottom: 6px;
+    background: #FDF2F4;
+    color: var(--crimson);
+  }
+  .insight-card.c-blue .insight-tag { background: #EFF6FF; color: var(--blue); }
+  .insight-card.c-teal .insight-tag { background: #F0FDFA; color: var(--teal); }
+  .insight-card.c-amber .insight-tag { background: #FFFBEB; color: #B45309; }
+  .insight-card h4 {
+    margin: 0 0 6px;
+    font-size: 15px;
+    color: var(--ink);
+    line-height: 1.4;
+  }
+  .insight-card p {
+    margin: 0;
+    font-size: 13px;
+    color: var(--muted);
+    line-height: 1.62;
+  }
+  .term {
+    border-bottom: 1.5px dashed var(--gold);
+    background: #FAF6EC;
+    padding: 0 4px;
+    border-radius: 3px;
+    cursor: pointer;
+    font-weight: 600;
+    color: var(--crimson-dark);
+    transition: background 0.15s;
+  }
+  .term:hover { background: #F5EAD2; }
+  .term sup {
+    font-size: 0.72em;
+    color: var(--crimson);
+    margin-left: 1px;
+  }
+  .glossary-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(270px, 1fr));
+    gap: 10px;
+    margin-top: 12px;
+  }
+  .glossary-item {
+    background: #FAF9F6;
+    border: 1px solid #E5E0D5;
+    border-radius: 8px;
+    padding: 10px 12px;
+    font-size: 12.5px;
+    line-height: 1.55;
+    scroll-margin-top: 80px;
+    transition: all 0.25s;
+  }
+  .glossary-item.hl {
+    border-color: var(--crimson);
+    background: #FFF7F8;
+    box-shadow: 0 0 0 3px rgba(155,28,49,0.16);
+  }
+  .glossary-item strong { color: var(--crimson); display: block; margin-bottom: 2px; }
+  #term-toast {
+    display: none;
+    position: fixed;
+    bottom: 24px;
+    right: 24px;
+    max-width: 390px;
+    background: #0F172A;
+    color: #F8FAFC;
+    padding: 12px 16px;
+    border-radius: 10px;
+    border-left: 4px solid #FACC15;
+    box-shadow: 0 12px 32px rgba(15,23,42,0.3);
+    z-index: 250;
+    font-size: 13px;
+    line-height: 1.55;
+  }
+  #term-toast.open { display: block; }
+  .canvas-wrap { position: relative; cursor: grab; user-select: none; }
+  .canvas-wrap:active { cursor: grabbing; }
+  .canvas-tip {
+    font-size: 11.5px;
+    color: var(--muted);
+    margin-top: 4px;
+    text-align: center;
+  }
 
   header {
     background: linear-gradient(132deg, #520E1B 0%, #8E1B2F 54%, #1E293B 100%);
@@ -558,15 +663,41 @@
 
     <div class="sub-toc">
       <span class="sub-toc-lbl">本页目录快速跳转：</span>
-      <button type="button" class="toc-chip" onclick="jumpBlock('sec-math-core')">核心模型① 熵权TOPSIS雷达</button>
-      <button type="button" class="toc-chip" onclick="jumpBlock('sec-math-core')">核心模型② 三维韧性地形</button>
-      <button type="button" class="toc-chip" onclick="jumpBlock('sec-exp1')">实验一 《文件处置办法》容灾</button>
-      <button type="button" class="toc-chip" onclick="jumpBlock('sec-exp2')">实验二 特科警报断链冗余</button>
-      <button type="button" class="toc-chip" onclick="jumpBlock('sec-exp3')">实验三 渔阳里协议演进</button>
+      <button type="button" class="toc-chip" onclick="jumpBlock('sec-insights')">创新成果速览（先看结论）</button>
+      <button type="button" class="toc-chip" onclick="jumpBlock('sec-math-core')">核心模型与三维交互地形</button>
+      <button type="button" class="toc-chip" onclick="jumpBlock('sec-glossary')">专业名词脚注</button>
+      <button type="button" class="toc-chip" onclick="jumpBlock('sec-exp1')">实验一 双份容灾</button>
+      <button type="button" class="toc-chip" onclick="jumpBlock('sec-exp2')">实验二 特科警报</button>
+      <button type="button" class="toc-chip" onclick="jumpBlock('sec-exp3')">实验三 渔阳里协议</button>
+    </div>
+
+    <!-- 新增：先讲清“创新点 + 建模算出了什么成果”，给青志实践部评委与同学 30 秒看懂 -->
+    <div id="sec-insights" class="card sim-block" style="border-top:4px solid var(--crimson);">
+      <h3>方法论创新｜不做虚构问卷，用数学建模把红色史实里的“隐蔽智慧”算出来</h3>
+      <p style="font-size:13.5px; color:var(--ink); margin:4px 0 12px;">
+        <strong>为什么建这套模型？</strong>传统红色寻访常停留在“打卡照片＋观后感”。本支部立足未来信息创新学院专业背景，拒绝编造馆外抽样问卷，严格依据四处旧址展陈核查要素与 10 篇手记原文（<code>5772</code> 汉字），用量化模型揭示出三条<strong>反直觉、可检验</strong>的历史真相（点击页面内带金底虚线的名词可看大白话脚注）：
+      </p>
+      <div class="insight-grid">
+        <div class="insight-card c-blue">
+          <span class="insight-tag">成果一｜解释组织代际转型</span>
+          <h4>为何团中央综合分反而低于《新青年》？</h4>
+          <p>经 <span class="term" onclick="focusTerm('fn-entropy')">熵权法<sup>[注6]</sup></span>＋<span class="term" onclick="focusTerm('fn-topsis')">TOPSIS 贴近度<sup>[注7]</sup></span>测算，四旧址抗风险得分呈“<strong>先小幅下探、再陡升</strong>”走势（0.4239 → 0.3478 → 0.5758 → 0.6482）。这恰恰说明：转入地下前夕，党团放弃“大众报刊高曝光”，全力补足 <span class="term" onclick="focusTerm('fn-auth')">权限隔离<sup>[注3]</sup></span> 与 <span class="term" onclick="focusTerm('fn-redundancy')">双份容灾<sup>[注4]</sup></span> 短板，最终在秘书处和特科完成代际跃升。</p>
+        </div>
+        <div class="insight-card c-teal">
+          <span class="insight-tag">成果二｜证明“纪律＋备份”缺一不可</span>
+          <h4>盲目加备用线为何反而越加越危险？</h4>
+          <p>模型算出：1931 年高危封锁下（风险 <math><mi>q</mi><mo>=</mo><mn>0.58</mn></math>），若不讲单线保密纪律（<span class="term" onclick="focusTerm('fn-lambda')">隔离系数 <math><mi>λ</mi><mo>=</mo><mn>1.0</mn></math><sup>[注8]</sup></span>），多开联络线会把牵连抓捕风险同步放大，3 路盲目备份送达率反跌回 <strong>15.1%</strong>；只有耦合“3 路备用＋严密单线隔离（<math><mi>λ</mi><mo>=</mo><mn>0.35</mn></math>）”，警报送达率才稳居 <strong>32.6%</strong>（无备份单链仅 11.2% 的近 3 倍）。</p>
+        </div>
+        <div class="insight-card c-amber">
+          <span class="insight-tag">成果三｜算清瞿秋白“每种二份”一笔账</span>
+          <h4>白色恐怖下多印一份到底值不值？</h4>
+          <p>公式算清《文件处置办法》异地留存账本：单点被查风险 <math><mi>q</mi><mo>=</mo><mn>0.50</mn></math> 时，只存一份仅有 <strong>50.0%</strong> 幸存；严格落实“一份存阅、一份入库”双份容灾，核心档案完好率直接跃升至 <strong>75.0%（净赚 +25.0 百分点）</strong>，定量印证了 1931 年 6 月巡捕围搜江宁路仅搜走一文而两大木箱全保的历史原因。</p>
+        </div>
+      </div>
     </div>
 
     <div id="sec-math-core" class="card sim-block">
-      <h3>核心建模｜熵权—TOPSIS 综合评估与“冗余—暴露权衡”解析方程</h3>
+      <h3>核心建模｜数学表达与交互式三维仿真实验室</h3>
 
       <!-- 真 MathML 矢量渲染公式展示卡 -->
       <div class="eq-grid">
@@ -656,8 +787,13 @@
 
         <div style="display:flex; flex-direction:column; justify-content:space-between;">
           <div>
-            <div style="font-weight:700; font-size:14px; color:var(--ink); margin-bottom:8px;">实时光照三维韧性地形（拖动参数观测山脊峰值与隔离跃迁）</div>
-            <div class="ctrl-row">
+            <div style="font-weight:700; font-size:14px; color:var(--ink); margin-bottom:6px;">实时光照三维韧性地形（支持一键场景对照与鼠标拖拽视角）</div>
+            <div class="btn-group" style="margin-bottom:8px;">
+              <button type="button" class="btn active" onclick="applyPreset(0.58, 3.0, 0.35, this)">1931 特科最优配置 (32.6%)</button>
+              <button type="button" class="btn" onclick="applyPreset(0.58, 3.0, 1.00, this)">对照：取消单线隔离 (15.1%)</button>
+              <button type="button" class="btn" onclick="applyPreset(0.58, 1.0, 0.35, this)">对照：无冗余单链 (11.2%)</button>
+            </div>
+            <div class="ctrl-row" style="grid-template-columns: repeat(auto-fit, minmax(175px, 1fr));">
               <div class="ctrl-item">
                 <label><span>环境查封风险 <math><mi>q</mi></math></span><span id="lbl-q">0.58</span></label>
                 <input id="sl-q" type="range" min="0.10" max="0.82" step="0.02" value="0.58" oninput="updateModelLab()" />
@@ -671,15 +807,38 @@
                 <input id="sl-lam" type="range" min="0.25" max="1.00" step="0.05" value="0.35" oninput="updateModelLab()" />
               </div>
               <div class="ctrl-item">
-                <label><span>三维旋转方位角</span><span id="lbl-az">-50°</span></label>
-                <input id="sl-az" type="range" min="-144" max="-20" step="2" value="-50" oninput="updateModelLab()" />
+                <label><span>水平旋转方位角</span><span id="lbl-az">-44°</span></label>
+                <input id="sl-az" type="range" min="-76" max="-16" step="2" value="-44" oninput="updateModelLab()" />
+              </div>
+              <div class="ctrl-item">
+                <label><span>俯仰观察高度角</span><span id="lbl-el">34°</span></label>
+                <input id="sl-el" type="range" min="20" max="58" step="2" value="34" oninput="updateModelLab()" />
               </div>
             </div>
-            <div class="svg-box" style="text-align:center; padding:8px;">
-              <canvas id="terrain-canvas" width="1040" height="660" style="width:100%; max-width:540px; height:auto; display:block; margin:0 auto;"></canvas>
+            <div class="svg-box canvas-wrap" style="text-align:center; padding:8px;">
+              <canvas id="terrain-canvas" width="1040" height="680" style="width:100%; max-width:540px; height:auto; display:block; margin:0 auto;"></canvas>
+              <div class="canvas-tip">提示：按住三维地形图左右/上下拖拽可直接调整观看角度；低谷红区朝前方便俯瞰山脊走势</div>
             </div>
           </div>
           <div id="model-metrics-cards" class="metric-badges"></div>
+        </div>
+      </div>
+
+      <!-- 专设通俗学术脚注区：让非信息专业同学一眼读懂 -->
+      <div id="sec-glossary" style="margin-top:20px; border-top:1px dashed var(--border); padding-top:16px;">
+        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
+          <strong style="font-size:15px; color:var(--crimson-dark);">专业名词大白话脚注（[注1]—[注8] 通俗释义，点击公式区术语可高亮定位）</strong>
+          <span style="font-size:12px; color:var(--muted);">面向全校各院系评审与团员对照阅读</span>
+        </div>
+        <div class="glossary-grid">
+          <div id="fn-channel" class="glossary-item"><strong>[注1] 信道传播（C）</strong>好比“广播声有多远、青年听不听得懂”。衡量党团组织通过公开报刊、读者来信等稳定渠道汇聚共识的能力。</div>
+          <div id="fn-proto" class="glossary-item"><strong>[注2] 协议协同（P）</strong>好比“团队开会干活的章程规则”。指分工、接力、交接流程等让成员不必事事请示也能整齐运转的规范。</div>
+          <div id="fn-auth" class="glossary-item"><strong>[注3] 权限隔离（A）</strong>信息安全中的“最小必要知情原则”。即只了解自己负责那一段，用单人房掩护、假名租屋隔断上下级暴露链。</div>
+          <div id="fn-redundancy" class="glossary-item"><strong>[注4] 冗余容灾（R）</strong>好比“把重要代码多地做异地备份”。对应《文件处置办法》双份留存与特科多条备用联络通道，防单点遭破坏后全盘瘫痪。</div>
+          <div id="fn-trust" class="glossary-item"><strong>[注5] 信任锚定（T）</strong>制度和工具之外决定系统能否撑住的精神底座——执行者在极端高压下的纪律定力与跨代交托的理想信念。</div>
+          <div id="fn-entropy" class="glossary-item"><strong>[注6] 熵权法权重</strong>一种“不拍脑袋”的客观自动算权重方法：四处旧址之间哪个指标差距拉得最开、最能看出演化转变，就自动获得更高权重（权限与冗余变化最剧烈，各占 32.6%）。</div>
+          <div id="fn-topsis" class="glossary-item"><strong>[注7] TOPSIS 综合贴近度（Cᵢ）</strong>拿“理论完美安全”与“最脆弱原点”当作尺子两端，测出每个旧址离满分有多近（0~1 之间，越接近 1 代表抗风险综合体制越强）。</div>
+          <div id="fn-lambda" class="glossary-item"><strong>[注8] 单线隔离系数 λ 与脊点 k*</strong>λ 越小代表单线保密隔离越严格（加一条备份线不容易连累主网）；k* 是“备份收益”和“人多易暴露风险”相抵后的最高得分转折点（λ=0.55 时约 3.67 路）。</div>
         </div>
       </div>
     </div>
@@ -797,6 +956,7 @@
 <div id="modal" class="modal" onclick="this.classList.remove('open')">
   <img id="modal-img" src="" alt="大图预览" />
 </div>
+<div id="term-toast" onclick="this.classList.remove('open')"></div>
 
 <footer>
   复旦大学未来信息创新学院 2025级信息1班第一团支部 ｜ 项目编号：S20261299 ｜ 2026年“逐梦强国建设，勇当青春先锋”秋季日常化社会实践<br/>
@@ -1192,11 +1352,13 @@ function updateModelLab() {
   const kVal = parseFloat(document.getElementById('sl-k').value);
   const lamVal = parseFloat(document.getElementById('sl-lam').value);
   const azDeg = parseFloat(document.getElementById('sl-az').value);
+  const elDeg = parseFloat(document.getElementById('sl-el').value);
 
   document.getElementById('lbl-q').textContent = qVal.toFixed(2);
   document.getElementById('lbl-k').textContent = kVal.toFixed(1);
   document.getElementById('lbl-lam').textContent = lamVal.toFixed(2);
   document.getElementById('lbl-az').textContent = azDeg.toFixed(0) + '°';
+  document.getElementById('lbl-el').textContent = elDeg.toFixed(0) + '°';
 
   const rCur = calcSurvival(qVal, kVal, lamVal) * 100;
   const rSingle = calcSurvival(qVal, 1.0, lamVal) * 100;
@@ -1218,23 +1380,24 @@ function updateModelLab() {
   ctx.fillRect(0, 0, W, H);
 
   const az = (azDeg * Math.PI) / 180;
-  const el = (27 * Math.PI) / 180;
+  const el = (elDeg * Math.PI) / 180;
   const cosA = Math.cos(az), sinA = Math.sin(az);
   const cosE = Math.cos(el), sinE = Math.sin(el);
 
+  // 修正深度符号：确保高危低点(q=0.82,k=1)始终面向前景，高价值山脊(q=0.08,k=5)位于背景，留足上下边距杜绝底缘裁切
   function proj(q, k, z) {
-    const nx = (q - 0.46) / 0.42;
-    const ny = (k - 3.0) / 2.2;
-    const nz = z * 1.55 - 0.48;
+    const nx = (q - 0.45) / 0.37;
+    const ny = (k - 3.0) / 2.0;
+    const nz = z * 1.44 - 0.50;
     const rx = nx * cosA - ny * sinA;
-    const ry = nx * sinA + ny * cosA;
-    const sx = W * 0.48 + rx * 250;
-    const sy = H * 0.65 - (nz * cosE - ry * sinE) * 235;
+    const ry = -(nx * sinA + ny * cosA);
+    const sx = W * 0.46 + rx * 224;
+    const sy = H * 0.535 - (nz * cosE - ry * sinE) * 188;
     return [sx, sy, ry];
   }
 
-  // 底面干净边界框
-  const o0 = proj(0.08, 1.0, 0), ox = proj(0.84, 1.0, 0), oxy = proj(0.84, 5.0, 0), oy = proj(0.08, 5.0, 0), oz = proj(0.08, 1.0, 1.0);
+  // 底面干净边界框与参考网格
+  const o0 = proj(0.08, 1.0, 0), ox = proj(0.82, 1.0, 0), oxy = proj(0.82, 5.0, 0), oy = proj(0.08, 5.0, 0), oz = proj(0.08, 1.0, 1.0);
   const corners = [o0, ox, oxy, oy];
   ctx.strokeStyle = '#CBD5E1';
   ctx.lineWidth = 2.0;
@@ -1245,7 +1408,6 @@ function updateModelLab() {
   ctx.fill();
   ctx.stroke();
 
-  // 底面参考网格虚线
   ctx.save();
   ctx.setLineDash([6, 6]);
   ctx.strokeStyle = '#E2E8F0';
@@ -1255,31 +1417,32 @@ function updateModelLab() {
     ctx.beginPath(); ctx.moveTo(a[0], a[1]); ctx.lineTo(b[0], b[1]); ctx.stroke();
   });
   [2.0, 3.0, 4.0].forEach(kv => {
-    const a = proj(0.08, kv, 0), b = proj(0.84, kv, 0);
+    const a = proj(0.08, kv, 0), b = proj(0.82, kv, 0);
     ctx.beginPath(); ctx.moveTo(a[0], a[1]); ctx.lineTo(b[0], b[1]); ctx.stroke();
   });
   ctx.restore();
 
-  // Z轴垂直标尺
+  // Z轴垂直标尺（位于左侧 o0=(0.08,1.0) 安全外边缘）
   ctx.strokeStyle = '#94A3B8';
   ctx.lineWidth = 2.2;
   ctx.beginPath();
   ctx.moveTo(o0[0], o0[1]);
   ctx.lineTo(oz[0], oz[1]);
   ctx.stroke();
-  ctx.fillStyle = '#64748B';
+  ctx.fillStyle = '#475569';
   ctx.font = '600 18px "Microsoft YaHei", sans-serif';
   [0, 0.5, 1.0].forEach(zv => {
     const zp = proj(0.08, 1.0, zv);
-    ctx.fillText(Math.round(zv * 100) + '%', zp[0] - 58, zp[1] + 6);
+    ctx.beginPath(); ctx.moveTo(zp[0] - 6, zp[1]); ctx.lineTo(zp[0], zp[1]); ctx.stroke();
+    ctx.fillText(Math.round(zv * 100) + '%', zp[0] - 62, zp[1] + 6);
   });
 
   // 28x24 高精细法向光照渲染
   const NQ = 28, NK = 24;
   const quads = [];
   for (let i = 0; i < NQ; i++) {
-    const q0 = 0.08 + (0.76 * i) / NQ;
-    const q1 = 0.08 + (0.76 * (i + 1)) / NQ;
+    const q0 = 0.08 + (0.74 * i) / NQ;
+    const q1 = 0.08 + (0.74 * (i + 1)) / NQ;
     for (let j = 0; j < NK; j++) {
       const k0 = 1.0 + (4.0 * j) / NK;
       const k1 = 1.0 + (4.0 * (j + 1)) / NK;
@@ -1312,7 +1475,7 @@ function updateModelLab() {
     ctx.stroke();
   });
 
-  // 绘制当前工作参数剖面线 & 指示点
+  // 绘制当前风险截面剖面线 & 指示点
   ctx.beginPath();
   for (let j = 0; j <= 30; j++) {
     const kk = 1.0 + (4.0 * j) / 30;
@@ -1320,7 +1483,7 @@ function updateModelLab() {
     if (j === 0) ctx.moveTo(pp[0], pp[1]);
     else ctx.lineTo(pp[0], pp[1]);
   }
-  ctx.strokeStyle = 'rgba(15,23,42,0.78)';
+  ctx.strokeStyle = 'rgba(15,23,42,0.82)';
   ctx.lineWidth = 3.0;
   ctx.stroke();
 
@@ -1344,28 +1507,39 @@ function updateModelLab() {
   ctx.strokeStyle = '#9B1C31';
   ctx.stroke();
 
-  // 当前值白底圆角标签
+  // 当前数值标签置于点上方（绝不挡住前景坐标轴）
   const valTxt = `${rCur.toFixed(1)}%`;
-  ctx.fillStyle = 'rgba(255,255,255,0.92)';
+  ctx.fillStyle = 'rgba(255,255,255,0.95)';
   ctx.strokeStyle = '#9B1C31';
   ctx.lineWidth = 1.8;
   ctx.beginPath();
-  ctx.roundRect(pTop[0] + 15, pTop[1] - 24, 92, 34, 8);
+  ctx.roundRect(pTop[0] - 46, pTop[1] - 54, 92, 34, 8);
   ctx.fill();
   ctx.stroke();
   ctx.fillStyle = '#9B1C31';
-  ctx.font = 'bold 21px "Microsoft YaHei", sans-serif';
-  ctx.fillText(valTxt, pTop[0] + 26, pTop[1]);
-
-  // 坐标轴外侧标注（安全外移避免触及曲面或网格）
-  ctx.fillStyle = '#0F172A';
   ctx.font = 'bold 20px "Microsoft YaHei", sans-serif';
-  const pqMid = proj(0.46, 0.35, 0), pkMid = proj(0.95, 3.1, 0);
-  ctx.fillText('风险强度 q ↑', pqMid[0] - 58, pqMid[1] + 22);
-  ctx.fillText('冗余度 k ↑', pkMid[0] + 10, pkMid[1] + 16);
+  ctx.fillText(valTxt, pTop[0] - 33, pTop[1] - 30);
 
-  // 右侧垂直渐变图例色条 (Colorbar)
-  const cbX = W - 82, cbY = 82, cbW = 20, cbH = H - 180;
+  // 前景清晰坐标轴刻度与文字（分置左右安全外缘，不相互重叠也不被底缘裁切）
+  ctx.fillStyle = '#475569';
+  ctx.font = '600 16px "Microsoft YaHei", sans-serif';
+  [0.2, 0.8].forEach(qv => {
+    const qp = proj(qv, 1.0, 0);
+    ctx.fillText(qv.toFixed(1), qp[0] - 34, qp[1] + 18);
+  });
+  [1, 3, 5].forEach(kv => {
+    const kp = proj(0.82, kv, 0);
+    ctx.fillText(String(kv), kp[0] + 12, kp[1] + 18);
+  });
+
+  ctx.fillStyle = '#0F172A';
+  ctx.font = 'bold 19px "Microsoft YaHei", sans-serif';
+  const pqLbl = proj(0.45, 1.0, 0), pkLbl = proj(0.82, 3.0, 0);
+  ctx.fillText('环境风险 q ↑', pqLbl[0] - 148, pqLbl[1] + 40);
+  ctx.fillText('备用冗余 k ↑', pkLbl[0] + 34, pkLbl[1] + 40);
+
+  // 右侧渐变图例色条（充足上边距，绝不裁切“送达率”）
+  const cbX = W - 92, cbY = 88, cbW = 20, cbH = H - 180;
   for (let y = 0; y < cbH; y++) {
     const zRatio = 1.0 - y / cbH;
     ctx.fillStyle = shadeColor(zRatio, 0.2);
@@ -1376,14 +1550,50 @@ function updateModelLab() {
   ctx.strokeRect(cbX, cbY, cbW, cbH);
   ctx.fillStyle = '#475569';
   ctx.font = '600 17px "Microsoft YaHei", sans-serif';
-  ctx.fillText('100%', cbX + 26, cbY + 12);
+  ctx.fillText('100%', cbX + 26, cbY + 10);
   ctx.fillText('50%', cbX + 26, cbY + cbH / 2 + 6);
   ctx.fillText('0%', cbX + 26, cbY + cbH + 4);
-  ctx.save();
   ctx.fillStyle = '#0F172A';
   ctx.font = 'bold 18px "Microsoft YaHei", sans-serif';
-  ctx.fillText('送达率', cbX - 8, cbY - 18);
-  ctx.restore();
+  ctx.fillText('送达率', cbX - 10, cbY - 22);
+}
+
+function applyPreset(q, k, lam, btn) {
+  document.getElementById('sl-q').value = q;
+  document.getElementById('sl-k').value = k;
+  document.getElementById('sl-lam').value = lam;
+  if (btn && btn.parentElement) {
+    btn.parentElement.querySelectorAll('.btn').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+  }
+  updateModelLab();
+}
+
+const TERM_DEFS = {
+  'fn-channel': '[注1] 信道传播(C)：好比“广播声有多远、青年听不听得懂”。衡量党团组织通过公开报刊、读者来信凝聚共识的能力。',
+  'fn-proto': '[注2] 协议协同(P)：好比“团队开会干活的章程规则”。分工、接力与交接制度使成员不必事事请示也能整齐运转。',
+  'fn-auth': '[注3] 权限隔离(A)：即信息安全中的“最小必要知情”。只了解本段工作，用单人掩护与假名隔断上下级暴露链。',
+  'fn-redundancy': '[注4] 冗余容灾(R)：即“核心资料多地备份＋多条备用通道”。对应《文件处置办法》双份留存与特科备用联络点。',
+  'fn-trust': '[注5] 信任锚定(T)：制度之外真正撑住系统底线的执行者政治定力、纪律素养与跨代信念。',
+  'fn-entropy': '[注6] 熵权法权重：客观自动权重计算尺——哪个指标在四旧址间演变最剧烈、最能拉开差异，就自动获更高权重（权限与冗余各 32.6%）。',
+  'fn-topsis': '[注7] TOPSIS 贴近度：拿“满分理想标本”和“最脆弱状况”作两端标尺，得分越靠近 1 代表综合抗风险体制越完备。',
+  'fn-lambda': '[注8] 单线隔离系数 λ 与脊点 k*：λ 越小代表单线秘密隔离越严密；k* 是“备份增效”与“暴露成本”抵消后的峰值转折点。',
+};
+let toastTimer = null;
+function focusTerm(id) {
+  document.querySelectorAll('.glossary-item.hl').forEach(el => el.classList.remove('hl'));
+  const target = document.getElementById(id);
+  if (target) {
+    target.classList.add('hl');
+    target.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+  }
+  const toast = document.getElementById('term-toast');
+  if (toast && TERM_DEFS[id]) {
+    toast.textContent = TERM_DEFS[id];
+    toast.classList.add('open');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => toast.classList.remove('open'), 5500);
+  }
 }
 
 /* -------- TAB 3: 高清图览 -------- */
@@ -1537,6 +1747,28 @@ renderProto(0);
 showMap(0, null);
 renderChart();
 renderNotes();
+// 支持直接在 3D 画布上按住鼠标/触控拖拽调整方位与俯仰视角
+(function bindTerrainDrag() {
+  const cv = document.getElementById('terrain-canvas');
+  if (!cv) return;
+  let dragging = false, lastX = 0, lastY = 0;
+  cv.addEventListener('pointerdown', (e) => { dragging = true; lastX = e.clientX; lastY = e.clientY; cv.setPointerCapture(e.pointerId); });
+  cv.addEventListener('pointerup', () => { dragging = false; });
+  cv.addEventListener('pointercancel', () => { dragging = false; });
+  cv.addEventListener('pointermove', (e) => {
+    if (!dragging) return;
+    const dx = e.clientX - lastX, dy = e.clientY - lastY;
+    lastX = e.clientX; lastY = e.clientY;
+    const slAz = document.getElementById('sl-az');
+    const slEl = document.getElementById('sl-el');
+    const nextAz = Math.max(-76, Math.min(-16, parseFloat(slAz.value) + dx * 0.35));
+    const nextEl = Math.max(20, Math.min(58, parseFloat(slEl.value) + dy * 0.28));
+    slAz.value = Math.round(nextAz / 2) * 2;
+    slEl.value = Math.round(nextEl / 2) * 2;
+    updateModelLab();
+  });
+})();
+
 const initHash = location.hash.replace('#', '');
 if (['tour', 'lab', 'maps', 'notes'].includes(initHash)) {
   switchTab(initHash, false);

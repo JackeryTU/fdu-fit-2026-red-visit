@@ -87,9 +87,12 @@
   }
   .insight-grid {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
-    gap: 12px;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 14px;
     margin-bottom: 18px;
+  }
+  @media (max-width: 960px) {
+    .insight-grid { grid-template-columns: 1fr; }
   }
   .insight-card {
     background: #FFFFFF;
@@ -663,35 +666,34 @@
 
     <div class="sub-toc">
       <span class="sub-toc-lbl">本页目录快速跳转：</span>
-      <button type="button" class="toc-chip" onclick="jumpBlock('sec-insights')">创新成果速览（先看结论）</button>
-      <button type="button" class="toc-chip" onclick="jumpBlock('sec-math-core')">核心模型与三维交互地形</button>
-      <button type="button" class="toc-chip" onclick="jumpBlock('sec-glossary')">专业名词脚注</button>
+      <button type="button" class="toc-chip" onclick="jumpBlock('sec-insights')">三大核心命题</button>
+      <button type="button" class="toc-chip" onclick="jumpBlock('sec-math-core')">定量模型与三维地形</button>
+      <button type="button" class="toc-chip" onclick="jumpBlock('sec-glossary')">术语注释</button>
       <button type="button" class="toc-chip" onclick="jumpBlock('sec-exp1')">实验一 双份容灾</button>
       <button type="button" class="toc-chip" onclick="jumpBlock('sec-exp2')">实验二 特科警报</button>
       <button type="button" class="toc-chip" onclick="jumpBlock('sec-exp3')">实验三 渔阳里协议</button>
     </div>
 
-    <!-- 新增：先讲清“创新点 + 建模算出了什么成果”，给青志实践部评委与同学 30 秒看懂 -->
     <div id="sec-insights" class="card sim-block" style="border-top:4px solid var(--crimson);">
-      <h3>方法论创新｜不做虚构问卷，用数学建模把红色史实里的“隐蔽智慧”算出来</h3>
+      <h3>核心发现｜用信息系统建模算清“隐蔽智慧”</h3>
       <p style="font-size:13.5px; color:var(--ink); margin:4px 0 12px;">
-        <strong>为什么建这套模型？</strong>传统红色寻访常停留在“打卡照片＋观后感”。本支部立足未来信息创新学院专业背景，拒绝编造馆外抽样问卷，严格依据四处旧址展陈核查要素与 10 篇手记原文（<code>5772</code> 汉字），用量化模型揭示出三条<strong>反直觉、可检验</strong>的历史真相（点击页面内带金底虚线的名词可看大白话脚注）：
+        立足未来信息创新学院学科训练，本支部依据四处旧址展陈制度要素与全员 10 篇手记原文（<code>5772</code> 汉字），建立两套可复现数学模型，集中回答三个贯穿全篇的实证命题（点击带虚线标注的术语可定位注释）：
       </p>
       <div class="insight-grid">
         <div class="insight-card c-blue">
-          <span class="insight-tag">成果一｜解释组织代际转型</span>
+          <span class="insight-tag">命题一｜组织代际转型</span>
           <h4>为何团中央综合分反而低于《新青年》？</h4>
-          <p>经 <span class="term" onclick="focusTerm('fn-entropy')">熵权法<sup>[注6]</sup></span>＋<span class="term" onclick="focusTerm('fn-topsis')">TOPSIS 贴近度<sup>[注7]</sup></span>测算，四旧址抗风险得分呈“<strong>先小幅下探、再陡升</strong>”走势（0.4239 → 0.3478 → 0.5758 → 0.6482）。这恰恰说明：转入地下前夕，党团放弃“大众报刊高曝光”，全力补足 <span class="term" onclick="focusTerm('fn-auth')">权限隔离<sup>[注3]</sup></span> 与 <span class="term" onclick="focusTerm('fn-redundancy')">双份容灾<sup>[注4]</sup></span> 短板，最终在秘书处和特科完成代际跃升。</p>
+          <p>经 <span class="term" onclick="focusTerm('fn-entropy')">熵权法<sup>[注6]</sup></span>＋<span class="term" onclick="focusTerm('fn-topsis')">TOPSIS 贴近度<sup>[注7]</sup></span>测算，四旧址抗风险得分呈“<strong>先小幅下探、再陡升</strong>”走势（0.4239 → 0.3478 → 0.5758 → 0.6482）。这说明党团在转入地下前夕放弃了“大众报刊广域曝光”，全力补足 <span class="term" onclick="focusTerm('fn-auth')">权限隔离<sup>[注3]</sup></span> 与 <span class="term" onclick="focusTerm('fn-redundancy')">双份容灾<sup>[注4]</sup></span> 短板，最终在秘书处和特科实现跃升。</p>
         </div>
         <div class="insight-card c-teal">
-          <span class="insight-tag">成果二｜证明“纪律＋备份”缺一不可</span>
+          <span class="insight-tag">命题二｜纪律与备份权衡</span>
           <h4>盲目加备用线为何反而越加越危险？</h4>
-          <p>模型算出：1931 年高危封锁下（风险 <math><mi>q</mi><mo>=</mo><mn>0.58</mn></math>），若不讲单线保密纪律（<span class="term" onclick="focusTerm('fn-lambda')">隔离系数 <math><mi>λ</mi><mo>=</mo><mn>1.0</mn></math><sup>[注8]</sup></span>），多开联络线会把牵连抓捕风险同步放大，3 路盲目备份送达率反跌回 <strong>15.1%</strong>；只有耦合“3 路备用＋严密单线隔离（<math><mi>λ</mi><mo>=</mo><mn>0.35</mn></math>）”，警报送达率才稳居 <strong>32.6%</strong>（无备份单链仅 11.2% 的近 3 倍）。</p>
+          <p>1931 年高危封锁下（风险 <math><mi>q</mi><mo>=</mo><mn>0.58</mn></math>），若缺少单线隔离纪律（<span class="term" onclick="focusTerm('fn-lambda')">隔离系数 <math><mi>λ</mi><mo>=</mo><mn>1.0</mn></math><sup>[注8]</sup></span>），多开支线会把牵连暴露风险同步放大，3 路无隔离方案反跌回 <strong>15.1%</strong>；只有耦合“3 路备用＋严密单线隔离（<math><mi>λ</mi><mo>=</mo><mn>0.35</mn></math>）”，送达率才稳居 <strong>32.6%</strong>（无冗余单链仅 11.2%）。</p>
         </div>
         <div class="insight-card c-amber">
-          <span class="insight-tag">成果三｜算清瞿秋白“每种二份”一笔账</span>
+          <span class="insight-tag">命题三｜跨代档案概率账</span>
           <h4>白色恐怖下多印一份到底值不值？</h4>
-          <p>公式算清《文件处置办法》异地留存账本：单点被查风险 <math><mi>q</mi><mo>=</mo><mn>0.50</mn></math> 时，只存一份仅有 <strong>50.0%</strong> 幸存；严格落实“一份存阅、一份入库”双份容灾，核心档案完好率直接跃升至 <strong>75.0%（净赚 +25.0 百分点）</strong>，定量印证了 1931 年 6 月巡捕围搜江宁路仅搜走一文而两大木箱全保的历史原因。</p>
+          <p>《文件处置办法》的异地容灾方程算清：当单点被查风险达 <math><mi>q</mi><mo>=</mo><mn>0.50</mn></math> 时，只存一份仅有 <strong>50.0%</strong> 幸存；严格落实“一份存阅、一份入库”，档案完好率直接跃升至 <strong>75.0%（净增 +25.0 百分点）</strong>，定量印证了 1931 年 6 月巡捕围搜江宁路仅搜走一文而两大木箱全保的历史必然性。</p>
         </div>
       </div>
     </div>
@@ -824,21 +826,20 @@
         </div>
       </div>
 
-      <!-- 专设通俗学术脚注区：让非信息专业同学一眼读懂 -->
+      <!-- 术语注释区 -->
       <div id="sec-glossary" style="margin-top:20px; border-top:1px dashed var(--border); padding-top:16px;">
         <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
-          <strong style="font-size:15px; color:var(--crimson-dark);">专业名词大白话脚注（[注1]—[注8] 通俗释义，点击公式区术语可高亮定位）</strong>
-          <span style="font-size:12px; color:var(--muted);">面向全校各院系评审与团员对照阅读</span>
+          <strong style="font-size:15px; color:var(--crimson-dark);">注释（[注1]—[注8] 术语界定与机制说明，点击公式或正文术语可高亮定位）</strong>
         </div>
         <div class="glossary-grid">
-          <div id="fn-channel" class="glossary-item"><strong>[注1] 信道传播（C）</strong>好比“广播声有多远、青年听不听得懂”。衡量党团组织通过公开报刊、读者来信等稳定渠道汇聚共识的能力。</div>
-          <div id="fn-proto" class="glossary-item"><strong>[注2] 协议协同（P）</strong>好比“团队开会干活的章程规则”。指分工、接力、交接流程等让成员不必事事请示也能整齐运转的规范。</div>
-          <div id="fn-auth" class="glossary-item"><strong>[注3] 权限隔离（A）</strong>信息安全中的“最小必要知情原则”。即只了解自己负责那一段，用单人房掩护、假名租屋隔断上下级暴露链。</div>
-          <div id="fn-redundancy" class="glossary-item"><strong>[注4] 冗余容灾（R）</strong>好比“把重要代码多地做异地备份”。对应《文件处置办法》双份留存与特科多条备用联络通道，防单点遭破坏后全盘瘫痪。</div>
-          <div id="fn-trust" class="glossary-item"><strong>[注5] 信任锚定（T）</strong>制度和工具之外决定系统能否撑住的精神底座——执行者在极端高压下的纪律定力与跨代交托的理想信念。</div>
-          <div id="fn-entropy" class="glossary-item"><strong>[注6] 熵权法权重</strong>一种“不拍脑袋”的客观自动算权重方法：四处旧址之间哪个指标差距拉得最开、最能看出演化转变，就自动获得更高权重（权限与冗余变化最剧烈，各占 32.6%）。</div>
-          <div id="fn-topsis" class="glossary-item"><strong>[注7] TOPSIS 综合贴近度（Cᵢ）</strong>拿“理论完美安全”与“最脆弱原点”当作尺子两端，测出每个旧址离满分有多近（0~1 之间，越接近 1 代表抗风险综合体制越强）。</div>
-          <div id="fn-lambda" class="glossary-item"><strong>[注8] 单线隔离系数 λ 与脊点 k*</strong>λ 越小代表单线保密隔离越严格（加一条备份线不容易连累主网）；k* 是“备份收益”和“人多易暴露风险”相抵后的最高得分转折点（λ=0.55 时约 3.67 路）。</div>
+          <div id="fn-channel" class="glossary-item"><strong>[注1] 信道传播（C）</strong>衡量党团组织依托公开报刊、读者来信等稳定传播渠道扩散主张、汇聚青年共识的覆盖与触达能力。</div>
+          <div id="fn-proto" class="glossary-item"><strong>[注2] 协议协同（P）</strong>指组织内部的章程规则、工作分工、接力交接与联络流程等标准规范，使各分支依规高效协同运转。</div>
+          <div id="fn-auth" class="glossary-item"><strong>[注3] 权限隔离（A）</strong>对应信息安全中的“最小必要知情原则”——各单元仅知悉本环节任务，并以单人掩护、化名租屋等机制阻断连带暴露链。</div>
+          <div id="fn-redundancy" class="glossary-item"><strong>[注4] 冗余容灾（R）</strong>对应信息系统的“异地多份备份”机制，包括《文件处置办法》双份留存与特科多条备用联络通道，防范单点受损导致全局中断。</div>
+          <div id="fn-trust" class="glossary-item"><strong>[注5] 信任锚定（T）</strong>制度规则之外决定系统韧性的精神底座，即执行者在极端高压环境下的纪律定力与跨代托付的政治信任。</div>
+          <div id="fn-entropy" class="glossary-item"><strong>[注6] 熵权法权重</strong>一种由指标在四处旧址间离散程度客观定权的算法：历史演化分化越显著的维度权重越高（权限隔离与冗余容灾差异最大，各占 32.6%）。</div>
+          <div id="fn-topsis" class="glossary-item"><strong>[注7] TOPSIS 综合贴近度（Cᵢ）</strong>以“理论最优理想解”与“最弱负理想解”为标尺，测度各旧址体系距离理想安全状态的相对贴近程度（取值 0~1，越高越稳健）。</div>
+          <div id="fn-lambda" class="glossary-item"><strong>[注8] 单线隔离系数 λ 与脊点 k*</strong>λ 越小代表单线保密隔离越严密（增设备份支线引发的连带暴露增量越低）；k* 为冗余收益与暴露代价相抵后的最优通道数（λ=0.55 时约 3.67 路）。</div>
         </div>
       </div>
     </div>
@@ -1570,14 +1571,14 @@ function applyPreset(q, k, lam, btn) {
 }
 
 const TERM_DEFS = {
-  'fn-channel': '[注1] 信道传播(C)：好比“广播声有多远、青年听不听得懂”。衡量党团组织通过公开报刊、读者来信凝聚共识的能力。',
-  'fn-proto': '[注2] 协议协同(P)：好比“团队开会干活的章程规则”。分工、接力与交接制度使成员不必事事请示也能整齐运转。',
-  'fn-auth': '[注3] 权限隔离(A)：即信息安全中的“最小必要知情”。只了解本段工作，用单人掩护与假名隔断上下级暴露链。',
-  'fn-redundancy': '[注4] 冗余容灾(R)：即“核心资料多地备份＋多条备用通道”。对应《文件处置办法》双份留存与特科备用联络点。',
-  'fn-trust': '[注5] 信任锚定(T)：制度之外真正撑住系统底线的执行者政治定力、纪律素养与跨代信念。',
-  'fn-entropy': '[注6] 熵权法权重：客观自动权重计算尺——哪个指标在四旧址间演变最剧烈、最能拉开差异，就自动获更高权重（权限与冗余各 32.6%）。',
-  'fn-topsis': '[注7] TOPSIS 贴近度：拿“满分理想标本”和“最脆弱状况”作两端标尺，得分越靠近 1 代表综合抗风险体制越完备。',
-  'fn-lambda': '[注8] 单线隔离系数 λ 与脊点 k*：λ 越小代表单线秘密隔离越严密；k* 是“备份增效”与“暴露成本”抵消后的峰值转折点。',
+  'fn-channel': '[注1] 信道传播(C)：党团组织通过公开报刊、读者来信等媒介建立共同语境与触达能力。',
+  'fn-proto': '[注2] 协议协同(P)：保障成员依章程、分工与交接规则实现高效协同的制度规范。',
+  'fn-auth': '[注3] 权限隔离(A)：信息安全中的“最小必要知情原则”，通过单人掩护与假名租屋隔断暴露链。',
+  'fn-redundancy': '[注4] 冗余容灾(R)：对应《文件处置办法》异地双份与特科备用联络点，防止单点失效。',
+  'fn-trust': '[注5] 信任锚定(T)：制度之外真正支撑组织底线运转的政治定力、纪律自觉与跨代信念。',
+  'fn-entropy': '[注6] 熵权法权重：依据各指标在不同旧址间的分化程度客观赋权（权限与冗余各占 32.6%）。',
+  'fn-topsis': '[注7] TOPSIS 贴近度：衡量各旧址体制相对“理论最优抗风险解”的接近程度（0—1 之间）。',
+  'fn-lambda': '[注8] 单线隔离系数 λ 与脊点 k*：λ 越小代表单线隔离越严密；k* 为备份增益与暴露代价抵消后的峰值点数。',
 };
 let toastTimer = null;
 function focusTerm(id) {
@@ -1624,7 +1625,7 @@ const MAP_INFO = [
     title: '模型图四｜五维机制结构演化雷达与熵权—TOPSIS 跃迁解构',
     cap: '左：四处旧址五维机制雷达谱；右：TOPSIS 贴近度与均分对照及五维客观权重解构',
     note: '以五维评估模型定量对比四个历史节点从“强传播弱隐蔽”向“全向协同与极限安全”演化；右侧哑铃图清晰展现熵权惩罚单维短板后的综合排序重整（团中央 0.3478 < 新青年 0.4239 < 秘书处 0.5758 < 特科 0.6482）。',
-    verify: ['权重由熵权法客观求解：信道 28.59%、协议 3.10%、权限 32.60%、冗余 32.60%、信任 3.10%', 'TOPSIS 综合贴近度：新青年 0.4239 → 团中央 0.3478 → 秘书处 0.5758 → 特科 0.6482', '无任何外部虚构抽样数值，完全基于展陈可核查制度特征构建']
+    verify: ['权重由熵权法客观求解：信道 28.59%、协议 3.10%、权限 32.60%、冗余 32.60%、信任 3.10%', 'TOPSIS 综合贴近度：新青年 0.4239 → 团中央 0.3478 → 秘书处 0.5758 → 特科 0.6482', '全部参数源于四处旧址展陈核查要素与可核验史料条目']
   },
   {
     key: 'fig_terrain',
